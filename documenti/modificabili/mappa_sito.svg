@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1105 586" font-family="'Myriad Pro', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#1d1d1b" text-anchor="middle" text-rendering="geometricPrecision">
+  <g id="connettori" fill="none" stroke="#bdbdbd" stroke-width="1">
+    <path d="M552.5 85V174M110.5 174V130.5H994.5V174M331.5 130.5V174M773.5 130.5V174"/>
+    <path d="M68.5 258V542.5M68.5 332.5H85M68.5 437.5H85M68.5 542.5H85"/>
+    <path d="M289.5 258V542.5M289.5 332.5H306M289.5 437.5H306M289.5 542.5H306"/>
+    <path d="M510.5 258V542.5M510.5 332.5H527M510.5 437.5H527M510.5 542.5H527"/>
+    <path d="M731.5 258V542.5M731.5 332.5H748M731.5 437.5H748M731.5 542.5H748"/>
+    <path d="M952.5 258V542.5M952.5 332.5H969M952.5 437.5H969M952.5 542.5H969"/>
+  </g>
+  <g id="riquadri" fill="#f4f5f4">
+    <rect x="496" y="0" width="113" height="85"/>
+    <rect x="54" y="174" width="113" height="84"/>
+    <rect x="85" y="290" width="113" height="85"/>
+    <rect x="85" y="395" width="113" height="85"/>
+    <rect x="85" y="500" width="113" height="85"/>
+    <rect x="275" y="174" width="113" height="84"/>
+    <rect x="306" y="290" width="113" height="85"/>
+    <rect x="306" y="395" width="113" height="85"/>
+    <rect x="306" y="500" width="113" height="85"/>
+    <rect x="496" y="174" width="113" height="84"/>
+    <rect x="527" y="290" width="113" height="85"/>
+    <rect x="527" y="395" width="113" height="85"/>
+    <rect x="527" y="500" width="113" height="85"/>
+    <rect x="717" y="174" width="113" height="84"/>
+    <rect x="748" y="290" width="113" height="85"/>
+    <rect x="748" y="395" width="113" height="85"/>
+    <rect x="748" y="500" width="113" height="85"/>
+    <rect x="938" y="174" width="113" height="84"/>
+    <rect x="969" y="290" width="113" height="85"/>
+    <rect x="969" y="395" width="113" height="85"/>
+    <rect x="969" y="500" width="113" height="85"/>
+  </g>
+  <g id="etichette">
+    <text x="552.5" y="47">HOME</text>
+    <text x="110.5" y="220.5">VISITA</text>
+    <text x="141.5" y="329"><tspan x="141.5">ORARI E</tspan><tspan x="141.5" dy="15">BIGLIETTI</tspan></text>
+    <text x="141.5" y="442">IL LUOGO</text>
+    <text x="141.5" y="539"><tspan x="141.5">SPAZI E</tspan><tspan x="141.5" dy="15">SERVIZI</tspan></text>
+    <text x="331.5" y="212.5"><tspan x="331.5">MOSTRE</tspan><tspan x="331.5" dy="15">ED EVENTI</tspan></text>
+    <text x="362.5" y="337">IN CORSO</text>
+    <text x="362.5" y="442">IN ARRIVO</text>
+    <text x="362.5" y="547">PASSATI</text>
+    <text x="552.5" y="220.5">PROGRAMMA</text>
+    <text x="583.5" y="337">CALENDARIO</text>
+    <text x="583.5" y="434"><tspan x="583.5">VISITE</tspan><tspan x="583.5" dy="15">GUIDATE</tspan></text>
+    <text x="583.5" y="547">PRENOTAZIONI</text>
+    <text x="773.5" y="220.5">LABORATORI</text>
+    <text x="804.5" y="329"><tspan x="804.5">JUNIOR</tspan><tspan x="804.5" dy="15">DESIGN LAB</tspan></text>
+    <text x="804.5" y="442">SCUOLE</text>
+    <text x="804.5" y="547">FAMIGLIE</text>
+    <text x="994.5" y="220.5">COLLEZIONE</text>
+    <text x="1025.5" y="337">OPERE</text>
+    <text x="1025.5" y="434"><tspan x="1025.5">COMPASSO</tspan><tspan x="1025.5" dy="15">D’ORO</tspan></text>
+    <text x="1025.5" y="547">ARCHIVIO</text>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+/* ==========================================================================
+   style.css — modifiche del gruppo
+   Ordine di caricamento: bootstrap-grid.css → main.css → style.css
+   - bootstrap-grid.css: griglia Bootstrap 5.3.8 (container, row, col-*). Non modificare.
+   - main.css: design system del sito (colori, font, componenti).
+   - style.css (questo file): nuove regole e correzioni. Vince sugli altri due.
+   Scrivi qui le tue regole con un commento: chi, cosa, quale pagina.
+   ========================================================================== */
