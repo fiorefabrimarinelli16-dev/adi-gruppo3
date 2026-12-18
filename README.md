@@ -32,6 +32,8 @@ Le pagine si modificano a mano: non c'è più uno script che le genera.
 
 ## Prima volta (ogni componente del gruppo)
 
+Guida completa passo passo, con le skill da installare: [GUIDA_GRUPPO.md](GUIDA_GRUPPO.md).
+
 1. Crea un account su https://github.com e manda il tuo nome utente a Fiorenzo, che ti invita come collaboratore.
 2. Accetta l'invito dalla mail di GitHub (o da https://github.com/notifications).
 3. Installa Git (su Mac: `xcode-select --install`) e GitHub CLI (`brew install gh`), poi accedi con `gh auth login`.
