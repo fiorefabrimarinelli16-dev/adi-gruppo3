@@ -17,13 +17,33 @@ Repository: https://github.com/fiorefabrimarinelli16-dev/adi-gruppo3
    - **Mac**: apri il Terminale e scrivi `xcode-select --install`, poi installa Homebrew da https://brew.sh e scrivi `brew install gh`.
    - **Windows**: installa Git da https://git-scm.com/download/win e GitHub CLI da https://cli.github.com.
 3. Installa Node.js (versione LTS) da https://nodejs.org: serve ad alcune skill (`impeccable`, `playwright-cli`).
-4. Collega GitHub al computer. Nel terminale scrivi:
+4. **Chiudi e riapri Claude e il terminale** (su Windows chiudi proprio l'app, non solo la finestra). Finché non lo fai, `git`, `gh` e `node` risultano "non trovati" anche se sono installati.
+5. Collega GitHub al computer. Nel terminale scrivi:
 
    ```bash
    gh auth login
    ```
 
-   Scegli: GitHub.com → HTTPS → Yes (autentica Git) → Login with a web browser. Copia il codice e conferma nel browser.
+   Rispondi alle domande con le frecce e Invio, in quest'ordine:
+   1. **GitHub.com**
+   2. **Login with a web browser**
+   3. **HTTPS**
+   4. Se compare "How would you like to proceed?": **Set up gh as your Git credential helper** (la prima opzione). Altrimenti dopo qualche ora gli upload su GitHub smettono di funzionare. (Nelle versioni più vecchie di GitHub CLI al suo posto c'è una domanda a cui rispondere **Yes**.)
+
+   **Il codice compare nel terminale**, tipo `ABCD-1234`: non arriva per email né nell'app. Premi Invio nel terminale, si apre il browser su github.com/login/device: accedi a GitHub, incolla il codice, poi **Continue** e **Authorize GitHub CLI**. Se accanto a un'organizzazione vedi "Request", ignoralo. Nel terminale deve comparire "Logged in as …".
+
+   Se durante l'accesso a GitHub ti chiede un altro codice, è la verifica in due passaggi del tuo account: lo trovi nell'app GitHub Mobile, nella tua app di autenticazione o nella mail (guarda anche nello spam).
+6. Dai a Git il tuo nome, che compare accanto alle tue modifiche. Senza questo passaggio "carica le mie modifiche su GitHub" non funziona. Nel terminale:
+
+   ```bash
+   git config --global user.name "Nome Cognome"
+   ```
+
+   ```bash
+   git config --global user.email "TUOID+TUONOMEUTENTE@users.noreply.github.com"
+   ```
+
+   L'indirizzo `noreply` evita di pubblicare la tua mail: lo trovi su https://github.com/settings/emails. Oppure chiedi a Claude: "configura nome ed email di Git con il mio account GitHub".
 
 ## 3. Scarica la cartella del sito (una volta sola)
 
@@ -77,6 +97,16 @@ claude plugin install superpowers@claude-plugins-official
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code -y
 ```
+
+Su Windows, se PowerShell risponde "L'esecuzione di script è disabilitata nel sistema", scrivi una volta questo comando e poi riprova:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+In alternativa chiedi a Claude di eseguire il comando per te: a lui non viene bloccato.
+
+**`playwright-cli`** ha bisogno anche del programma omonimo. Di solito Claude lo installa da solo la prima volta; se non lo fa, chiedi "installa playwright-cli" (il comando è `npm install -g @playwright/cli@latest`).
 
 ## 5. Ogni volta che lavori
 
