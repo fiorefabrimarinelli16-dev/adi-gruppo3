@@ -285,7 +285,6 @@ details.more li { margin-bottom: 0.35rem; }
 .social:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
 .social .icon { width: 1.25rem; height: 1.25rem; }
 .footer .social:hover { color: var(--ink); }
-.motion-toggle { background: none; border: 2px solid var(--paper); border-radius: 999px; color: var(--paper); font: 700 1rem var(--f-display); min-height: 2.75rem; padding: 0 1rem; cursor: pointer; }
 
 /* ---------- Fascia Compasso d'Oro sopra il footer ---------- */
 .band { --room: var(--yellow); background: var(--room); padding-block: clamp(3rem, 7vw, 6rem); overflow: hidden; }

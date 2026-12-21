@@ -1,15 +1,12 @@
 /* ADI Design Museum — interazioni e motion.
    Il contenuto è visibile senza JS. Le animazioni partono solo se l'utente non ha chiesto
-   meno movimento (sistema operativo o interruttore nel footer). */
+   meno movimento (impostazione del sistema operativo). */
 (function () {
   "use strict";
   var doc = document.documentElement;
   var lang = doc.lang === "en" ? "en" : "it";
-  var STORE = "adi-reduce-motion";
-  var userReduce = false;
-  try { userReduce = localStorage.getItem(STORE) === "1"; } catch (e) {}
   var osReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (userReduce) doc.classList.add("reduce-motion");
+  try { localStorage.removeItem("adi-reduce-motion"); } catch (e) {} // vecchio interruttore nel footer, tolto il 21/12
 
   /* ---------- Stato di apertura (Europe/Rome): aperto tutti i giorni tranne venerdì, 10.30–20.00 ---------- */
   function romeNow() {
@@ -42,7 +39,7 @@
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-  function animated() { return window.gsap && !osReduce && !userReduce; }
+  function animated() { return window.gsap && !osReduce; }
   function openMenu() {
     lastFocus = document.activeElement;
     menu.classList.add("is-open"); menu.removeAttribute("inert");
@@ -75,20 +72,45 @@
     if (ticking) return; ticking = true;
     requestAnimationFrame(function () {
       var y = window.scrollY;
-      if (header) header.classList.toggle("is-hidden", y > lastY && y > 240);
+      var hide = y > lastY && y > 240;
+      if (header) header.classList.toggle("is-hidden", hide);
+      doc.classList.toggle("is-top", hide); // la barra di sezione sale quando l'header si nasconde
       lastY = y; ticking = false;
     });
   }, { passive: true });
-  document.addEventListener("focusin", function () { if (header) header.classList.remove("is-hidden"); });
+  document.addEventListener("focusin", function () { if (header) header.classList.remove("is-hidden"); doc.classList.remove("is-top"); });
 
-  /* ---------- Interruttore "Riduci movimento" ---------- */
-  document.querySelectorAll("[data-motion-toggle]").forEach(function (b) {
-    b.setAttribute("aria-pressed", String(userReduce || osReduce));
-    b.addEventListener("click", function () {
-      userReduce = !userReduce;
-      try { localStorage.setItem(STORE, userReduce ? "1" : "0"); } catch (e) {}
-      location.reload();
+  /* ---------- Menu a tendina delle sezioni nell'header ---------- */
+  var navItems = document.querySelectorAll(".nav__item");
+  function closeDrops(except) {
+    navItems.forEach(function (it) {
+      if (it === except) return;
+      it.classList.remove("is-open");
+      var b = it.querySelector(".nav__btn"); if (b) b.setAttribute("aria-expanded", "false");
     });
+  }
+  navItems.forEach(function (it) {
+    var btn = it.querySelector(".nav__btn");
+    btn.addEventListener("click", function () {
+      var open = !it.classList.contains("is-open");
+      closeDrops(it);
+      it.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) { var a = it.querySelector(".nav__drop a"); if (a && !matchMedia("(hover: hover)").matches) a.focus(); }
+    });
+    it.addEventListener("focusout", function (e) { if (!it.contains(e.relatedTarget)) { it.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); } });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".nav__item")) closeDrops(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var open = document.querySelector(".nav__item.is-open");
+    if (open) { closeDrops(); open.querySelector(".nav__btn").focus(); }
+  });
+
+  /* ---------- Barra di sezione: la voce corrente sempre in vista (mobile) ---------- */
+  document.querySelectorAll(".section-bar__list").forEach(function (list) {
+    var cur = list.querySelector('[aria-current="page"]');
+    if (cur) list.scrollLeft = cur.parentNode.offsetLeft - (list.clientWidth - cur.offsetWidth) / 2;
   });
 
   /* ---------- Filtri (mostre, eventi) con Flip ---------- */
@@ -111,7 +133,7 @@
   });
 
   /* ---------- Motion GSAP ---------- */
-  if (!window.gsap || osReduce || userReduce) return;
+  if (!window.gsap || osReduce) return;
   gsap.registerPlugin(ScrollTrigger);
   if (window.SplitText) gsap.registerPlugin(SplitText);
   if (window.Flip) gsap.registerPlugin(Flip);
@@ -125,6 +147,8 @@
       SplitText.create(el, {
         type: "lines", mask: "lines", autoSplit: true,
         onSplit: function (self) {
+          // la maschera taglia le lettere con le gambe (g, p): le diamo spazio sotto senza spostare il testo
+          if (self.masks) gsap.set(self.masks, { paddingBottom: "0.14em", marginBottom: "-0.14em" });
           return gsap.from(self.lines, {
             yPercent: 105, duration: 0.9, ease: "expo.out", stagger: 0.08,
             scrollTrigger: el.hasAttribute("data-split-now") ? null : { trigger: el, start: "top 88%", once: true }
