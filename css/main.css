@@ -65,7 +65,6 @@ p { margin: 0 0 1em; }
 .skip { position: absolute; left: var(--pad); top: -100px; z-index: 100; background: var(--yellow); padding: 0.75rem 1rem; font-weight: 700; }
 .skip:focus { top: 0.75rem; }
 
-.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--pad); }
 .section { padding-block: var(--section); }
 .section + .section:not(.room) { padding-top: 0; }
 .measure { max-width: 66ch; }
@@ -152,17 +151,10 @@ body { padding-bottom: 5rem; }
 .room[data-color="magenta"] { --room: var(--magenta); }
 .room[data-color="stone"] { --room: var(--stone); }
 .room[data-color="ink"] { --room: var(--ink); color: var(--paper); }
-.room__in { display: grid; gap: 2rem; padding-block: clamp(3rem, 7vw, 6rem); align-items: center; }
+.room__body { padding-block: clamp(3rem, 7vw, 6rem); }
 .room__media { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--paper); }
 .room__media img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .room__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-family: var(--f-display); font-weight: 700; margin: 1rem 0 1.5rem; }
-@media (min-width: 56rem) {
-  .room__in { grid-template-columns: 7fr 5fr; gap: 4rem; }
-  .room--flip .room__in { grid-template-columns: 5fr 7fr; }
-  .room--flip .room__media { order: -1; }
-  .room--bleed .room__media { margin-bottom: calc(-1 * clamp(5rem, 9vw, 8rem)); z-index: 2; }
-  .room--bleed + * { padding-top: calc(var(--section) + clamp(5rem, 9vw, 8rem)); }
-}
 
 .hero { border-bottom: var(--line); }
 .hero__title { font-size: var(--t-display); line-height: 0.98; letter-spacing: -0.025em; margin-bottom: 1.25rem; }
@@ -181,8 +173,6 @@ body { padding-bottom: 5rem; }
 
 /* ---------- Griglie e card ---------- */
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem) var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-.grid--2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
 .card { position: relative; display: grid; gap: 0.75rem; align-content: start; }
 .card__media { overflow: hidden; border-radius: var(--radius); background: var(--stone); }
 .card__media img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform var(--dur) var(--ease-out); }
@@ -236,8 +226,6 @@ details.more li { margin-bottom: 0.35rem; }
 .crumbs { font-size: var(--t-small); }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; }
 .crumbs li + li::before { content: "/"; margin-right: 0.35rem; }
-.split { display: grid; gap: 2.5rem 4rem; }
-@media (min-width: 56rem) { .split { grid-template-columns: 7fr 5fr; } .split--rev { grid-template-columns: 5fr 7fr; } }
 .prose h2 { font-size: var(--t-h3); margin: 2rem 0 0.75rem; }
 .prose ul { padding-left: 1.2rem; }
 .figure { margin: 0; border-radius: var(--radius); overflow: hidden; }
@@ -249,8 +237,7 @@ details.more li { margin-bottom: 0.35rem; }
 .subnav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* ---------- Oggetto (scheda premiato) ---------- */
-.object { display: grid; gap: 2rem 4rem; }
-@media (min-width: 56rem) { .object { grid-template-columns: 6fr 6fr; align-items: start; } .object__media { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
+@media (min-width: 62rem) { .object__media { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
 .label { border: 1px solid rgba(17, 17, 17, 0.14); background: var(--glass-strong); border-radius: var(--radius); overflow: hidden; }
 .label dl { margin: 0; display: grid; }
 .label div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.85rem 1.1rem; border-bottom: 1px dashed var(--ink); }

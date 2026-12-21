@@ -42,3 +42,5 @@
 .menu__card p .icon { vertical-align: -0.25em; }
 /* Claude per Gruppo 3, revisione dic. 2026 — footer: l'indirizzo email va a capo invece di uscire dalla colonna */
 .footer a[href^="mailto:"] { overflow-wrap: anywhere; }
+/* Claude per Gruppo 3, revisione dic. 2026 — home, indice del sito: sotto 576px la descrizione va sotto la parola grande (prima usciva di 12px a 375px) */
+@media (max-width: 35.98rem) { .index a { flex-direction: column; align-items: flex-start; gap: 0.35rem; } .index a small { text-align: left; max-width: none; } }
