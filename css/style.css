@@ -38,9 +38,12 @@
 .container { max-width: 90rem; padding-inline: var(--pad); }
 .header .key .icon, .menu-btn .icon, .lang .icon, .menu__close .icon { width: 1.25rem; height: 1.25rem; }
 .menu-btn { gap: 0.45rem; }
-/* Claude per Gruppo 3 (Davor), dic. 2026 — header su tutte le pagine: il tasto Biglietti, con il suo spessore sotto
-   e il sollevamento di 4px, sporgeva sopra e sotto EN e Menu. Ora occupa la stessa altezza (44px) */
-.header .key { min-height: 2.375rem; padding-block: 0.45rem; margin-top: 2px; }
+/* Claude per Gruppo 3 (Davor), dic. 2026 — header su tutte le pagine: il tasto Biglietti era un tasto "sollevato"
+   con lo spessore sotto e sembrava più grande di EN e Menu. Nell'header ora è piatto, stessa altezza, bordo e
+   spaziatura degli altri due; resta nero perché è l'azione principale */
+.header .key { min-height: 2.75rem; padding: 0 0.9rem; gap: 0.45rem; margin: 0; border: var(--line); border-radius: 0.5rem; transform: none; line-height: 1; }
+.header .key::after { display: none; }
+.header .key:hover, .header .key:active { transform: none; background: var(--paper); color: var(--ink); }
 @media (max-width: 30rem) { .header .brand__txt > span { display: none; } }
 .menu__card p .icon { vertical-align: -0.25em; }
 /* Claude per Gruppo 3, revisione dic. 2026 — footer: l'indirizzo email va a capo invece di uscire dalla colonna */
