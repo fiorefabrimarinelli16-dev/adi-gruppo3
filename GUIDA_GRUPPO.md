@@ -67,7 +67,7 @@ Non funzionano nella chat normale di claude.ai, né nell'estensione Claude per C
 
 **Controlla che funzionino:** apri la cartella in Claude Code e scrivi `/` nella casella dei messaggi. Nell'elenco devi vedere `impeccable`, `gsap-core`, `seo-audit` e le altre. Se non le vedi, chiudi e riapri la sessione sulla cartella `adi-gruppo3` (non su una cartella sopra o sotto).
 
-La prima volta Claude Code chiede se ti fidi della cartella: rispondi di sì. Poi propone di installare due plugin ufficiali Anthropic, `frontend-design` e `superpowers`: accetta. Se non lo propone, nel terminale scrivi:
+La prima volta Claude Code chiede se ti fidi della cartella: rispondi di sì. Poi propone di installare due plugin ufficiali Anthropic, `frontend-design` e `superpowers`: accetta. Se non lo propone, scrivi a Claude: **"installa i plugin frontend-design e superpowers"**. Se hai installato anche Claude da terminale, puoi farlo tu con questi comandi (con la sola app desktop il comando `claude` nel terminale non esiste):
 
 ```bash
 claude plugin install frontend-design@claude-plugins-official
