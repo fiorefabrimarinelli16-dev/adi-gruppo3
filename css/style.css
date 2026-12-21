@@ -6,3 +6,16 @@
    - style.css (questo file): nuove regole e correzioni. Vince sugli altri due.
    Scrivi qui le tue regole con un commento: chi, cosa, quale pagina.
    ========================================================================== */
+
+/* Claude per Gruppo 3, revisione dic. 2026 — tutte le pagine.
+   Fallback senza backdrop-filter: le superfici in vetro diventano quasi piene per il contrasto. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header, .stub, .card__tag, .glass { background: rgba(255, 255, 255, 0.96); }
+  .ticketbar { background: var(--yellow); }
+}
+/* Vetro generico, da usare su card, didascalie e barre sopra sfondi colorati o foto */
+.glass { background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: var(--glass-edge); border-radius: var(--radius); box-shadow: var(--glass-shadow); }
+.glass--dark { background: rgba(17, 17, 17, 0.55); color: var(--paper); border-color: rgba(255, 255, 255, 0.18); }
+/* Icone SVG a linea (sprite img/icons.svg) */
+.icon { width: 1.25em; height: 1.25em; flex: none; display: inline-block; vertical-align: -0.2em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon--lg { width: 2rem; height: 2rem; }
