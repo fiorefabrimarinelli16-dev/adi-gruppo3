@@ -33,3 +33,12 @@
   .ev-row > :not(.ev-row__go) { grid-column: 1; }
   .ev-row__go { grid-column: 2; grid-row: 1 / span 2; }
 }
+/* Claude per Gruppo 3, revisione dic. 2026 — header su tutte le pagine: contenitore largo come il resto del sito,
+   icone allineate, su schermi stretti il sottotitolo del marchio sparisce per non affollare */
+.container { max-width: 90rem; padding-inline: var(--pad); }
+.header .key .icon, .menu-btn .icon, .lang .icon, .menu__close .icon { width: 1.25rem; height: 1.25rem; }
+.menu-btn { gap: 0.45rem; }
+@media (max-width: 30rem) { .header .brand span { display: none; } }
+.menu__card p .icon { vertical-align: -0.25em; }
+/* Claude per Gruppo 3, revisione dic. 2026 — footer: l'indirizzo email va a capo invece di uscire dalla colonna */
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
