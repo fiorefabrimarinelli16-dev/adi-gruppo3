@@ -92,3 +92,7 @@ html { scroll-padding-top: calc(var(--header-h) + 5rem); }
 .ring__next .ring__dir { justify-content: flex-end; flex-direction: row-reverse; }
 .ring__title { font: 800 var(--t-h3)/1.1 var(--f-display); }
 @media (min-width: 48rem) { .ring__media { width: 9rem; } }
+
+/* Claude per Gruppo 3, revisione dic. 2026 — Mostre ed eventi, Calendario: gruppi con titolo al posto dei filtri */
+.list-group__title { font-size: var(--t-h2); margin: 0 0 1.5rem; }
+* + .list-group__title { margin-top: clamp(3rem, 6vw, 5rem); }

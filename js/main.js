@@ -113,25 +113,6 @@
     if (cur) list.scrollLeft = cur.parentNode.offsetLeft - (list.clientWidth - cur.offsetWidth) / 2;
   });
 
-  /* ---------- Filtri (mostre, eventi) con Flip ---------- */
-  document.querySelectorAll("[data-filter-group]").forEach(function (group) {
-    var target = document.getElementById(group.getAttribute("data-filter-group"));
-    if (!target) return;
-    var live = document.getElementById(group.getAttribute("data-filter-group") + "-count");
-    group.querySelectorAll("[data-filter]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var f = btn.getAttribute("data-filter");
-        group.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-        var items = target.querySelectorAll("[data-cat]");
-        var state = (animated() && window.Flip) ? Flip.getState(items) : null;
-        var shown = 0;
-        items.forEach(function (it) { var ok = f === "all" || it.getAttribute("data-cat").split(" ").indexOf(f) > -1; it.hidden = !ok; if (ok) shown++; });
-        if (live) live.textContent = shown;
-        if (state) Flip.from(state, { duration: 0.5, ease: "power2.inOut", absolute: true, onEnter: function (e) { return gsap.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.3 }); }, onLeave: function (e) { return gsap.to(e, { opacity: 0, duration: 0.2 }); } });
-      });
-    });
-  });
-
   /* ---------- Motion GSAP ---------- */
   if (!window.gsap || osReduce) return;
   gsap.registerPlugin(ScrollTrigger);
