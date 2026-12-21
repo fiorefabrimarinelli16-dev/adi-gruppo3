@@ -12,11 +12,11 @@ Repository: https://github.com/fiorefabrimarinelli16-dev/adi-gruppo3
 
 ## 2. Prepara il computer (una volta sola)
 
-1. Installa Claude: l'app desktop da https://claude.ai/download (scheda **Code**), oppure Claude Code da terminale (https://claude.com/claude-code). Accedi con il **tuo** account Claude.
+1. Installa Claude Code: l'app desktop da https://claude.ai/download (scheda **Code**), oppure da terminale (https://claude.com/claude-code). Accedi con il **tuo** account Claude. La chat di claude.ai e l'estensione per Chrome non bastano.
 2. Installa Git e GitHub CLI:
    - **Mac**: apri il Terminale e scrivi `xcode-select --install`, poi installa Homebrew da https://brew.sh e scrivi `brew install gh`.
    - **Windows**: installa Git da https://git-scm.com/download/win e GitHub CLI da https://cli.github.com.
-3. Installa Node.js (versione LTS) da https://nodejs.org: serve per installare le skill.
+3. Installa Node.js (versione LTS) da https://nodejs.org: serve ad alcune skill (`impeccable`, `playwright-cli`).
 4. Collega GitHub al computer. Nel terminale scrivi:
 
    ```bash
@@ -37,12 +37,16 @@ gh repo clone fiorefabrimarinelli16-dev/adi-gruppo3
 Ora sul Desktop c'è la cartella `adi-gruppo3`. Aprila in Claude (app: **Code** → scegli la cartella; terminale: `cd ~/Desktop/adi-gruppo3` e poi `claude`).
 Claude legge da solo il file `CLAUDE.md` con le regole del progetto (Git, struttura, griglia Bootstrap).
 
-## 4. Installa le skill per fare un buon sito (una volta sola)
+## 4. Le skill: sono già nella cartella
 
-Le skill sono istruzioni extra che rendono Claude più bravo in un compito. Si installano una volta e valgono in tutte le chat.
-Lancia questi comandi nel terminale (non dentro Claude). Dopo, chiudi e riapri Claude.
+Le skill sono istruzioni extra che rendono Claude più bravo in un compito. **Non devi installarle**: sono già dentro il progetto, nella cartella `.claude/skills/`, e arrivano con `gh repo clone` e `git pull`.
 
-**Plugin ufficiali Anthropic**
+**Importante: funzionano solo con Claude Code**, cioè l'app desktop Claude nella scheda **Code** oppure il comando `claude` nel terminale, con la cartella `adi-gruppo3` aperta.
+Non funzionano nella chat normale di claude.ai, né nell'estensione Claude per Chrome: lì Claude non vede le cartelle del tuo computer.
+
+**Controlla che funzionino:** apri la cartella in Claude Code e scrivi `/` nella casella dei messaggi. Nell'elenco devi vedere `impeccable`, `gsap-core`, `seo-audit` e le altre. Se non le vedi, chiudi e riapri la sessione sulla cartella `adi-gruppo3` (non su una cartella sopra o sotto).
+
+La prima volta Claude Code chiede se ti fidi della cartella: rispondi di sì. Poi propone di installare due plugin ufficiali Anthropic, `frontend-design` e `superpowers`: accetta. Se non lo propone, nel terminale scrivi:
 
 ```bash
 claude plugin install frontend-design@claude-plugins-official
@@ -52,49 +56,27 @@ claude plugin install frontend-design@claude-plugins-official
 claude plugin install superpowers@claude-plugins-official
 ```
 
-- `frontend-design`: scelte grafiche curate, evita l'aspetto "fatto con l'AI". Si attiva da sola quando chiedi interfacce.
-- `superpowers`: metodo di lavoro (progettare prima di scrivere codice, verificare prima di dire "fatto"). Si attiva da sola.
+| Skill | A cosa serve | Esempio di richiesta |
+|---|---|---|
+| `frontend-design` (plugin) | Scelte grafiche curate, niente aspetto "fatto con l'AI" | si attiva da sola quando chiedi interfacce |
+| `superpowers` (plugin) | Metodo: progettare prima, verificare prima di dire "fatto" | si attiva da sola |
+| `impeccable` | Progettare, criticare e rifinire pagine e componenti | `/impeccable` oppure "rifinisci la pagina museo.html" |
+| `emil-design-eng` | Dettagli di interazione: hover, transizioni, micro-animazioni | "migliora le interazioni dei pulsanti" |
+| `improve-animations`, `review-animations` | Migliorare e controllare le animazioni esistenti | "controlla le animazioni della home" |
+| `find-animation-opportunities` | Trovare dove un'animazione aiuterebbe | "dove aggiungeresti animazioni in visita.html?" |
+| `apple-design` | Movimento fluido e tipografia in stile Apple | "rendi più fluido il menu" |
+| `fix-layout-shift` | Eliminare i salti della pagina mentre carica | "la pagina salta quando carica, sistemala" |
+| `break-ui` | Mettere alla prova una pagina con testi lunghi, schermi piccoli, casi limite | "prova a rompere contatti.html" |
+| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-performance` | Animazioni GSAP (il sito usa GSAP) | "anima questa sezione allo scroll con GSAP" |
+| `playwright-cli` | Claude apre il sito in un browser, fa screenshot e verifica | "apri il sito in locale e fai uno screenshot della home" |
+| `seo-audit` | Controllo SEO: titoli, descrizioni, struttura | "fai un controllo SEO di museo.html" |
+| `find-skills` | Trovare altre skill quando servono | "c'è una skill per…?" |
 
-**Skill per design, accessibilità e animazioni**
-
-```bash
-npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
-```
+**Facoltativa:** `web-design-guidelines` (controlli di accessibilità di Vercel) non si può includere nel progetto per motivi di licenza. Se la vuoi, installala con Node.js:
 
 ```bash
 npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code -y
 ```
-
-```bash
-npx skills add emilkowalski/skill --skill emil-design-eng -g -a claude-code -y
-```
-
-```bash
-npx skills add greensock/gsap-skills --skill gsap-core -g -a claude-code -y
-```
-
-```bash
-npx skills add greensock/gsap-skills --skill gsap-scrolltrigger -g -a claude-code -y
-```
-
-```bash
-npx skills add microsoft/playwright-cli --skill playwright-cli -g -a claude-code -y
-```
-
-```bash
-npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
-```
-
-| Skill | A cosa serve | Come si usa |
-|---|---|---|
-| `impeccable` | Progettare, criticare e rifinire pagine e componenti | `/impeccable` oppure "rifinisci la pagina museo.html" |
-| `web-design-guidelines` | Controllo di accessibilità e buone pratiche UI | `/web-design-guidelines` oppure "controlla museo.html con le linee guida web" |
-| `emil-design-eng` | Dettagli di interazione: hover, transizioni, micro-animazioni | "migliora le interazioni dei pulsanti" |
-| `gsap-core`, `gsap-scrolltrigger` | Animazioni GSAP e animazioni allo scroll (il sito usa GSAP) | "anima questa sezione allo scroll con GSAP" |
-| `playwright-cli` | Claude apre il sito in un browser, fa screenshot e controlla che funzioni | "apri il sito in locale e fai uno screenshot della home" |
-| `find-skills` | Trova altre skill quando servono | "c'è una skill per…?" |
-
-Se un comando `npx` chiede conferma, rispondi `y`. In alternativa puoi dire al tuo Claude: "installa a livello utente le skill elencate in GUIDA_GRUPPO.md".
 
 ## 5. Ogni volta che lavori
 

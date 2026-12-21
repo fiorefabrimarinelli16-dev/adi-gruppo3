@@ -40,6 +40,10 @@ Ordine dei CSS in ogni pagina: `bootstrap-grid.css` → `main.css` → `style.cs
 - Documenti di progetto in `documenti/`: wireframe (`wireframe_pagine/`), mappa del sito, contenuti, `PIANO.md`, `NOTE_cliente.md`.
 - Accessibilità: mantieni `alt` sulle immagini, gerarchia dei titoli (un solo `h1`), etichette sui form, contrasto dei colori.
 
+## Skill del progetto
+
+In `.claude/skills/` ci sono le skill condivise dal gruppo (impeccable, GSAP, animazioni, playwright-cli, seo-audit, find-skills); i plugin `frontend-design` e `superpowers` sono dichiarati in `.claude/settings.json`. Usale quando il compito lo richiede. Non modificare i file delle skill: se ne serve una nuova, aggiungila in `.claude/skills/` solo se la sua licenza lo permette e indicala in `GUIDA_GRUPPO.md`.
+
 ## Anteprima locale
 
 Dalla cartella del repository: `python3 -m http.server 8000`, poi apri http://localhost:8000.
