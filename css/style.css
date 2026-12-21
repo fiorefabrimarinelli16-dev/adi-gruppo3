@@ -19,3 +19,17 @@
 /* Icone SVG a linea (sprite img/icons.svg) */
 .icon { width: 1.25em; height: 1.25em; flex: none; display: inline-block; vertical-align: -0.2em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon--lg { width: 2rem; height: 2rem; }
+/* Claude per Gruppo 3, revisione dic. 2026 — liste eventi (mostre-ed-eventi, programma, calendario, home):
+   freccia grande a destra, centrata sulla riga, che si sposta al passaggio */
+.ev-row__go { justify-self: end; align-self: center; width: 3rem; height: 3rem; padding: 0.65rem; border: 2px solid var(--ink); border-radius: 50%;
+  transition: transform var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out); }
+.ev-row:hover .ev-row__go { transform: translateX(6px); background-color: var(--yellow); }
+.key .icon { width: 1.15em; height: 1.15em; }
+/* Claude per Gruppo 3, revisione dic. 2026 — liste eventi: data su una riga; su mobile la freccia sta a destra del testo, non sotto */
+.ev-row__date { white-space: nowrap; }
+@media (min-width: 48rem) { .ev-row { grid-template-columns: minmax(14rem, 19rem) 1fr auto; } }
+@media (max-width: 47.99rem) {
+  .ev-row { grid-template-columns: 1fr auto; column-gap: 1rem; }
+  .ev-row > :not(.ev-row__go) { grid-column: 1; }
+  .ev-row__go { grid-column: 2; grid-row: 1 / span 2; }
+}
