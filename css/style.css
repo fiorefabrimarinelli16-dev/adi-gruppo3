@@ -96,3 +96,50 @@ html { scroll-padding-top: calc(var(--header-h) + 5rem); }
 /* Claude per Gruppo 3, revisione dic. 2026 — Mostre ed eventi, Calendario: gruppi con titolo al posto dei filtri */
 .list-group__title { font-size: var(--t-h2); margin: 0 0 1.5rem; }
 * + .list-group__title { margin-top: clamp(3rem, 6vw, 5rem); }
+
+/* Claude per Gruppo 3, revisione dic. 2026 — timeline Compasso d'Oro (home e pagina del Premio):
+   senza JS o su mobile scorre in orizzontale a scatti; da 992px con movimento consentito la sezione si blocca e le card scorrono */
+.tl { padding-block: var(--section); background: var(--paper); overflow: hidden; }
+.tl__pin { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.tl__head { display: grid; gap: 1rem; }
+.tl__head .head { margin: 0; }
+.tl__lead { margin: 0; max-width: 60ch; }
+.tl__years { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tl__years a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(17, 17, 17, 0.2);
+  font: 800 1rem var(--f-display); font-variant-numeric: tabular-nums; text-decoration: none; transition: background var(--dur), color var(--dur); }
+.tl__years a:hover { background: var(--stone); }
+.tl__years a.is-active { background: var(--yellow); border-color: var(--ink); }
+.tl__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+.tl__viewport::-webkit-scrollbar { display: none; }
+.tl__track { position: relative; list-style: none; margin: 0; padding: 0 0 0.5rem; display: flex; gap: clamp(1rem, 2vw, 1.75rem); width: max-content; }
+.tl__item { scroll-snap-align: start; width: min(80vw, 22rem); flex: none; }
+.tl__card { position: relative; height: 100%; display: grid; align-content: start; gap: 0.6rem; padding: 1.25rem; border-radius: var(--radius);
+  background: var(--glass-strong); border: var(--glass-edge); box-shadow: var(--glass-shadow); }
+.tl__item--tappa .tl__card { background: var(--ink); color: var(--paper); }
+.tl__item--text .tl__card { min-height: 100%; align-content: space-between; }
+.tl__year { margin: 0; font: 900 clamp(3rem, 6vw, 5rem)/0.9 var(--f-display); letter-spacing: -0.04em; }
+.tl__item--premio .tl__year { color: var(--ink); }
+.tl__media { overflow: hidden; border-radius: calc(var(--radius) - 4px); background: var(--stone); }
+.tl__media img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.tl__kind { margin: 0; font: 700 1rem var(--f-display); text-transform: uppercase; letter-spacing: 0.06em; }
+.tl__title { margin: 0; font-size: var(--t-h3); line-height: 1.1; }
+.tl__title a { text-decoration: none; }
+.tl__title a::after { content: ""; position: absolute; inset: 0; }
+.tl__card:has(a):hover { background: var(--yellow); }
+.tl__meta { margin: 0; }
+.tl__bar { height: 4px; background: rgba(17, 17, 17, 0.12); border-radius: 2px; overflow: hidden; }
+.tl__bar span { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+/* con la sezione bloccata la traccia non scorre da sola: la muove GSAP */
+.tl.is-pinned .tl__viewport { overflow: visible; scroll-snap-type: none; }
+.tl.is-pinned .tl__pin { min-height: 100vh; align-content: center; }
+@media (min-width: 62rem) { .tl__item { width: 24rem; } }
+.tl__pin { grid-template-columns: minmax(0, 1fr); }
+.tl__viewport { min-width: 0; }
+.tl.is-pinned .tl__pin { padding-block: calc(var(--header-h) + 1rem) 1.5rem; gap: 1.25rem; }
+.tl.is-pinned .tl__media img { aspect-ratio: 4 / 3; max-height: 34vh; }
+.tl.is-pinned .tl__year { font-size: clamp(2.5rem, 4.5vw, 4rem); }
+.tl.is-pinned .tl__pin { padding-block: 5rem 1rem; gap: 1rem; }
+.tl.is-pinned .tl__media img { max-height: 28vh; }
+.tl.is-pinned .tl__card { gap: 0.45rem; padding: 1rem; }
+.tl.is-pinned .tl__pin { height: 100vh; min-height: 0; align-content: start; padding-top: 5rem; }
+.tl.is-pinned .tl__media img { max-height: 34vh; }

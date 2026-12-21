@@ -107,6 +107,36 @@
     if (open) { closeDrops(); open.querySelector(".nav__btn").focus(); }
   });
 
+  /* ---------- Timeline Compasso d'Oro: anni, barra e salto all'anno (vale anche senza animazioni) ---------- */
+  document.querySelectorAll("[data-hscroll]").forEach(function (sec) {
+    var vp = sec.querySelector(".tl__viewport"), track = sec.querySelector(".tl__track");
+    var bar = sec.querySelector(".tl__bar span"), links = sec.querySelectorAll("[data-tl-year]");
+    var items = sec.querySelectorAll(".tl__item");
+    function mark(progress, x) {
+      if (bar) bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, progress)) + ")";
+      var cur = items[0];
+      items.forEach(function (it) { if (it.offsetLeft - x <= vp.clientWidth * 0.35) cur = it; });
+      if (progress > 0.97) cur = items[items.length - 1]; // in fondo: l'ultimo anno
+      var y = cur && cur.getAttribute("data-year");
+      links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("data-tl-year") === y); });
+    }
+    sec._tlMark = mark;
+    vp.addEventListener("scroll", function () {
+      if (sec.classList.contains("is-pinned")) return;
+      var max = vp.scrollWidth - vp.clientWidth;
+      mark(max > 0 ? vp.scrollLeft / max : 0, vp.scrollLeft);
+    }, { passive: true });
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var target = sec.querySelector(a.getAttribute("href"));
+        if (!target) return;
+        e.preventDefault();
+        if (sec._tlGoTo) sec._tlGoTo(target); else vp.scrollTo({ left: target.offsetLeft, behavior: osReduce ? "auto" : "smooth" });
+      });
+    });
+    mark(0, 0);
+  });
+
   /* ---------- Barra di sezione: la voce corrente sempre in vista (mobile) ---------- */
   document.querySelectorAll(".section-bar__list").forEach(function (list) {
     var cur = list.querySelector('[aria-current="page"]');
@@ -121,6 +151,31 @@
   doc.classList.add("js-motion");
 
   var mm = gsap.matchMedia();
+  // Timeline Compasso d'Oro: da 62rem la sezione si blocca e le card scorrono da destra a sinistra
+  mm.add("(min-width: 62rem)", function () {
+  var secs = document.querySelectorAll("[data-hscroll]");
+  secs.forEach(function (sec) {
+      var vp = sec.querySelector(".tl__viewport"), track = sec.querySelector(".tl__track");
+      sec.classList.add("is-pinned");
+      var pad = parseFloat(getComputedStyle(vp).paddingLeft) || 0;
+      function dist() { return Math.max(0, track.scrollWidth - vp.clientWidth + pad * 2); }
+      var tween = gsap.to(track, {
+        x: function () { return -dist(); }, ease: "none",
+        scrollTrigger: {
+          trigger: sec.querySelector(".tl__pin"), pin: true, start: "top top", end: function () { return "+=" + dist(); },
+          scrub: 0.6, invalidateOnRefresh: true,
+          onUpdate: function (self) { sec._tlMark(self.progress, self.progress * dist()); }
+        }
+      });
+      sec._tlGoTo = function (item) {
+        var st = tween.scrollTrigger, d = dist();
+        var p = d ? Math.min(1, (item.offsetLeft) / d) : 0;
+        window.scrollTo({ top: st.start + p * (st.end - st.start) + 1, behavior: "smooth" });
+      };
+    });
+  return function () { secs.forEach(function (sec) { sec.classList.remove("is-pinned"); sec._tlGoTo = null; }); };
+  });
+
   mm.add({ desk: "(min-width: 56rem)", any: "(min-width: 0px)" }, function (ctx) {
     // Titoli per righe mascherate (SplitText gestisce aria-label e ricalcolo al resize)
     document.querySelectorAll("[data-split]").forEach(function (el) {
