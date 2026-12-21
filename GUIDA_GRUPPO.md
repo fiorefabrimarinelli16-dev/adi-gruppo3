@@ -17,6 +17,7 @@ Repository: https://github.com/fiorefabrimarinelli16-dev/adi-gruppo3
    - **Mac**: apri il Terminale e scrivi `xcode-select --install`, poi installa Homebrew da https://brew.sh e scrivi `brew install gh`.
    - **Windows**: installa Git da https://git-scm.com/download/win e GitHub CLI da https://cli.github.com.
 3. Installa Node.js (versione LTS) da https://nodejs.org: serve ad alcune skill (`impeccable`, `playwright-cli`).
+   **Solo Windows:** installa anche Python da https://www.python.org/downloads/ (serve per vedere il sito in locale). Nella prima schermata dell'installazione spunta **Add python.exe to PATH**. Su Mac non serve: arriva con `xcode-select --install`.
 4. **Chiudi e riapri Claude e il terminale** (su Windows chiudi proprio l'app, non solo la finestra). Finché non lo fai, `git`, `gh` e `node` risultano "non trovati" anche se sono installati.
 5. Collega GitHub al computer. Nel terminale scrivi:
 
@@ -112,7 +113,7 @@ In alternativa chiedi a Claude di eseguire il comando per te: a lui non viene bl
 
 1. Apri la cartella `adi-gruppo3` in Claude e scrivi: **"scarica gli aggiornamenti"** (Claude esegue `git pull`).
 2. Chiedi le modifiche che vuoi, per esempio: "nella pagina museo.html aggiungi una sezione a tre colonne con la griglia Bootstrap".
-3. Controlla in locale: "avvia il sito in locale" (oppure `python3 -m http.server 8000` e apri http://localhost:8000).
+3. Controlla in locale: "avvia il sito in locale" (oppure, dalla cartella `adi-gruppo3`, `python3 -m http.server 8000` su Mac e `python -m http.server 8000` su Windows, poi apri http://localhost:8000). Su Windows `python3` apre il Microsoft Store: usa `python`.
 4. Quando hai finito: **"carica le mie modifiche su GitHub"** (Claude fa commit e push).
 5. Dopo 1–2 minuti la modifica è sul sito online, per tutti.
 

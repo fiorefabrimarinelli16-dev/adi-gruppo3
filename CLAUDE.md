@@ -46,4 +46,4 @@ In `.claude/skills/` ci sono le skill condivise dal gruppo (impeccable, GSAP, an
 
 ## Anteprima locale
 
-Dalla cartella del repository: `python3 -m http.server 8000`, poi apri http://localhost:8000.
+Dalla cartella del repository: `python3 -m http.server 8000` (su Windows `python -m http.server 8000`: lì `python3` apre il Microsoft Store), poi apri http://localhost:8000.
